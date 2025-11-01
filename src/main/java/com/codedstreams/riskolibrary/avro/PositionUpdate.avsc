@@ -1,0 +1,39 @@
+{
+  "namespace": "com.codedstreams.riskolibrary.schema",
+  "type": "record",
+  "name": "PositionUpdate",
+  "doc": "Real-time position updates for traders",
+  "fields": [
+    {
+      "name": "traderId",
+      "type": "string"
+    },
+    {
+      "name": "symbol",
+      "type": "string"
+    },
+    {
+      "name": "position",
+      "type": "double",
+      "doc": "Current net position"
+    },
+    {
+      "name": "exposure",
+      "type": "double",
+      "doc": "Current exposure in USD"
+    },
+    {
+      "name": "timestamp",
+      "type": "long"
+    },
+    {
+      "name": "lastTradePrice",
+      "type": "double"
+    },
+    {
+      "name": "unrealizedPnl",
+      "type": "double",
+      "default": 0.0
+    }
+  ]
+}

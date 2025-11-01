@@ -1,0 +1,54 @@
+{
+  "namespace": "com.codedstreams.riskolibrary.schema",
+  "type": "record",
+  "name": "RiskRule",
+  "doc": "Dynamic risk rule configuration",
+  "fields": [
+    {
+      "name": "ruleId",
+      "type": "string"
+    },
+    {
+      "name": "ruleName",
+      "type": "string"
+    },
+    {
+      "name": "ruleType",
+      "type": {
+        "type": "enum",
+        "name": "RuleType",
+        "symbols": ["CEP_PATTERN", "THRESHOLD", "COMPOSITE", "MACHINE_LEARNING"]
+      }
+    },
+    {
+      "name": "conditions",
+      "type": {
+        "type": "map",
+        "values": "string"
+      }
+    },
+    {
+      "name": "threshold",
+      "type": "double"
+    },
+    {
+      "name": "windowSeconds",
+      "type": "int"
+    },
+    {
+      "name": "isActive",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "name": "updatedAt",
+      "type": "long"
+    },
+    {
+      "name": "version",
+      "type": "int",
+      "doc": "Schema version for evolution",
+      "default": 1
+    }
+  ]
+}

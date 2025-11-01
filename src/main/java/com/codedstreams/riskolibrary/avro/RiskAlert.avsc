@@ -1,0 +1,56 @@
+{
+  "namespace": "com.codedstreams.riskolibrary.schema",
+  "type": "record",
+  "name": "RiskAlert",
+  "doc": "Risk detection alerts",
+  "fields": [
+    {
+      "name": "alertId",
+      "type": "string"
+    },
+    {
+      "name": "traderId",
+      "type": "string"
+    },
+    {
+      "name": "alertType",
+      "type": {
+        "type": "enum",
+        "name": "AlertType",
+        "symbols": ["WASH_TRADE", "SPOOFING", "POSITION_LIMIT", "RATE_LIMIT", "COLLUSION", "MARKET_ABUSE"]
+      }
+    },
+    {
+      "name": "pattern",
+      "type": "string",
+      "doc": "Pattern that triggered the alert"
+    },
+    {
+      "name": "severity",
+      "type": "double",
+      "doc": "Alert severity from 0.0 to 1.0"
+    },
+    {
+      "name": "description",
+      "type": "string"
+    },
+    {
+      "name": "timestamp",
+      "type": "long"
+    },
+    {
+      "name": "metadata",
+      "type": {
+        "type": "map",
+        "values": "string"
+      },
+      "doc": "Additional alert context"
+    },
+    {
+      "name": "ruleId",
+      "type": ["null", "string"],
+      "doc": "Rule that triggered this alert",
+      "default": null
+    }
+  ]
+}

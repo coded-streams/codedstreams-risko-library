@@ -1,0 +1,79 @@
+{
+  "namespace": "com.codedstreams.riskolibrary.schema",
+  "type": "record",
+  "name": "TradeEvent",
+  "doc": "Represents a crypto trade event from exchanges",
+  "fields": [
+    {
+      "name": "eventId",
+      "type": "string",
+      "doc": "Unique identifier for the event"
+    },
+    {
+      "name": "traderId",
+      "type": "string",
+      "doc": "Identifier for the trader"
+    },
+    {
+      "name": "exchange",
+      "type": {
+        "type": "enum",
+        "name": "Exchange",
+        "symbols": ["BINANCE", "COINBASE", "KRAKEN", "FTX", "HUOBI"]
+      }
+    },
+    {
+      "name": "symbol",
+      "type": "string",
+      "doc": "Trading pair symbol, e.g., BTC-USDT"
+    },
+    {
+      "name": "tradeType",
+      "type": {
+        "type": "enum",
+        "name": "TradeType",
+        "symbols": ["MARKET", "LIMIT"]
+      }
+    },
+    {
+      "name": "side",
+      "type": {
+        "type": "enum",
+        "name": "OrderSide",
+        "symbols": ["BUY", "SELL"]
+      }
+    },
+    {
+      "name": "price",
+      "type": "double",
+      "doc": "Trade price"
+    },
+    {
+      "name": "quantity",
+      "type": "double",
+      "doc": "Trade quantity"
+    },
+    {
+      "name": "timestamp",
+      "type": "long",
+      "doc": "Event timestamp in milliseconds"
+    },
+    {
+      "name": "orderId",
+      "type": "string",
+      "doc": "Unique order identifier"
+    },
+    {
+      "name": "isCancel",
+      "type": "boolean",
+      "doc": "Whether this is a cancel event",
+      "default": false
+    },
+    {
+      "name": "parentOrderId",
+      "type": ["null", "string"],
+      "doc": "Parent order ID for cancel events",
+      "default": null
+    }
+  ]
+}

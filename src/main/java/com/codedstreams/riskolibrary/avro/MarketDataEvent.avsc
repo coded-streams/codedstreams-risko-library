@@ -1,0 +1,42 @@
+{
+  "namespace": "com.codedstreams.riskolibrary.schema",
+  "type": "record",
+  "name": "MarketDataEvent",
+  "doc": "Market data tick updates",
+  "fields": [
+    {
+      "name": "symbol",
+      "type": "string"
+    },
+    {
+      "name": "bidPrice",
+      "type": "double"
+    },
+    {
+      "name": "askPrice",
+      "type": "double"
+    },
+    {
+      "name": "lastPrice",
+      "type": "double"
+    },
+    {
+      "name": "volume24h",
+      "type": "double"
+    },
+    {
+      "name": "timestamp",
+      "type": "long"
+    },
+    {
+      "name": "exchange",
+      "type": "string"
+    },
+    {
+      "name": "spread",
+      "type": "double",
+      "doc": "Bid-ask spread",
+      "default": 0.0
+    }
+  ]
+}
